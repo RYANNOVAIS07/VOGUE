@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vogue | Estilo · Elegância · Atitude</title>
+<meta name="description" content="Vogue. Esporte fino com acabamento de grife.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --preto: #0b0b0b;
+    --preto-2: #141414;
+    --dourado: #c9a24b;
+    --dourado-claro: #e3c77d;
+    --branco: #f5f2ea;
+    --cinza: #9a968c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--preto);
+    color: var(--branco);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+
+  /* MENU */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 22px 48px;
+    background: linear-gradient(to bottom, rgba(11,11,11,.95), rgba(11,11,11,0));
+  }
+  nav a {
+    font-size: 12px; letter-spacing: .25em; text-transform: uppercase;
+    margin-right: 32px; color: var(--branco); transition: color .3s;
+  }
+  nav a:hover { color: var(--dourado); }
+  nav.dir { text-align: right; }
+  nav.dir a { margin: 0 0 0 32px; }
+  .logo-menu {
+    font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600;
+    letter-spacing: .18em; color: var(--dourado);
+  }
+
+  /* ABERTURA */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 24px 80px;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(201,162,75,.10), transparent 60%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.015) 0 2px, transparent 2px 90px),
+      var(--preto);
+  }
+  .coroa { width: 90px; margin-bottom: 8px; }
+  .coroa path, .coroa circle { fill: var(--dourado); }
+  .logo-grande {
+    font-family: 'Cormorant Garamond', serif; font-weight: 600;
+    font-size: clamp(64px, 12vw, 150px); letter-spacing: .08em;
+    color: var(--dourado); line-height: 1;
+    text-shadow: 0 2px 30px rgba(201,162,75,.25);
+  }
+  .lema {
+    margin-top: 18px; font-size: 13px; letter-spacing: .45em; text-transform: uppercase;
+    color: var(--dourado-claro);
+  }
+  .hero h1 {
+    margin-top: 64px; font-size: clamp(28px, 4vw, 48px); font-weight: 400;
+  }
+  .hero p.sub {
+    margin-top: 14px; max-width: 520px; color: var(--cinza);
+  }
+  .btn {
+    display: inline-block; margin-top: 36px;
+    padding: 16px 44px; border: 1px solid var(--dourado);
+    font-size: 12px; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--dourado); transition: all .3s; cursor: pointer; background: transparent;
+  }
+  .btn:hover { background: var(--dourado); color: var(--preto); }
+
+  section { padding: 110px 48px; }
+  .titulo-secao {
+    text-align: center; font-size: clamp(30px, 4vw, 46px); margin-bottom: 60px;
+  }
+  .titulo-secao small {
+    display: block; font-family: 'Inter', sans-serif; font-size: 11px;
+    letter-spacing: .4em; text-transform: uppercase; color: var(--dourado); margin-bottom: 14px;
+  }
+
+  /* CATEGORIAS */
+  .categorias {
+    display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 640px; margin: 0 auto;
+  }
+  .cat {
+    position: relative; aspect-ratio: 4 / 5;
+    background: linear-gradient(160deg, #1b1b1b, #0e0e0e);
+    border: 1px solid #222; display: flex; align-items: flex-end; justify-content: center;
+    padding: 36px; overflow: hidden; transition: border-color .4s;
+  }
+  .cat:hover { border-color: var(--dourado); }
+  .cat .foto-aqui {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #3a372f; font-size: 11px; letter-spacing: .3em; text-transform: uppercase;
+  }
+  .cat span.nome {
+    position: relative; font-family: 'Cormorant Garamond', serif; font-size: 34px;
+    letter-spacing: .12em;
+  }
+
+  /* MANIFESTO */
+  .manifesto { background: var(--preto-2); text-align: center; }
+  .manifesto p {
+    max-width: 780px; margin: 0 auto; font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 3vw, 36px); line-height: 1.5; color: var(--dourado-claro);
+  }
+
+  /* DESTAQUES */
+  .grade {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .item .img {
+    aspect-ratio: 3 / 4; background: #151515; border: 1px solid #222;
+    display: flex; align-items: center; justify-content: center;
+    color: #3a372f; font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
+  }
+  .item p { margin-top: 14px; font-size: 13px; letter-spacing: .15em; text-transform: uppercase; }
+  .item small { color: var(--cinza); font-size: 12px; }
+  .aviso {
+    text-align: center; margin-top: 40px; color: var(--cinza); font-size: 14px;
+  }
+
+  /* PILARES */
+  .pilares {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px;
+    max-width: 1100px; margin: 0 auto; text-align: center;
+  }
+  .pilares h3 { font-size: 28px; color: var(--dourado); letter-spacing: .1em; margin-bottom: 12px; }
+  .pilares p { color: var(--cinza); }
+
+  /* NEWSLETTER */
+  .news { background: var(--preto-2); text-align: center; }
+  .news form {
+    display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 10px;
+  }
+  .news input {
+    width: 320px; max-width: 100%; padding: 16px 18px; background: transparent;
+    border: 1px solid #3a372f; color: var(--branco); font-family: inherit; font-size: 14px;
+  }
+  .news input:focus { outline: none; border-color: var(--dourado); }
+  .news .btn { margin-top: 0; }
+
+  /* RODAPÉ */
+  footer {
+    padding: 70px 48px 40px; border-top: 1px solid #1f1f1f;
+  }
+  .rodape-grade {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  footer h4 {
+    font-size: 11px; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--dourado); margin-bottom: 16px; font-weight: 400;
+  }
+  footer a { display: block; color: var(--cinza); font-size: 14px; margin-bottom: 8px; }
+  footer a:hover { color: var(--branco); }
+  .copy { text-align: center; margin-top: 60px; color: #5c594f; font-size: 12px; }
+
+  /* CELULAR */
+  @media (max-width: 800px) {
+    header { padding: 18px 20px; grid-template-columns: auto 1fr; }
+    header nav:first-child { display: none; }
+    nav.dir a { margin-left: 16px; }
+    section { padding: 80px 20px; }
+    .categorias, .pilares, .rodape-grade { grid-template-columns: 1fr; }
+    .grade { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* TELA DE BOAS-VINDAS */
+  #boas-vindas {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px;
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(201,162,75,.12), transparent 60%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.015) 0 2px, transparent 2px 90px),
+      var(--preto);
+    transition: opacity 1.8s ease, visibility 1.8s ease;
+  }
+  #boas-vindas::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at 50% 50%, #e3c77d 0%, #c9a24b 28%, #5a4720 58%, #0b0b0b 100%);
+    transition: opacity 1.2s ease;
+  }
+  #boas-vindas > * { position: relative; z-index: 1; transition: opacity 1s ease; }
+  #boas-vindas.saindo::after { opacity: 1; }
+  #boas-vindas.saindo > * { opacity: 0; }
+  #boas-vindas.saindo { opacity: 0; visibility: hidden; transition-delay: 0s, 0s; }
+  #boas-vindas .bv-texto {
+    margin-top: 48px; font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 4vw, 44px); font-weight: 400; color: var(--dourado);
+    letter-spacing: .06em;
+  }
+  #boas-vindas.fora { display: none !important; }
+
+  /* BOTÃO DE SOM */
+  #btn-som {
+    position: fixed; right: 24px; bottom: 24px; z-index: 50;
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid var(--dourado); background: rgba(11,11,11,.8);
+    color: var(--dourado); font-size: 18px; cursor: pointer;
+    display: none; align-items: center; justify-content: center;
+    transition: all .3s;
+  }
+  #btn-som:hover { background: var(--dourado); color: var(--preto); }
+</style>
+</head>
+<body>
+
+<!-- TELA DE BOAS-VINDAS -->
+<div id="boas-vindas">
+  <svg class="coroa" viewBox="0 0 100 70" aria-hidden="true">
+    <circle cx="8" cy="18" r="5"/>
+    <circle cx="30" cy="10" r="5"/>
+    <circle cx="70" cy="10" r="5"/>
+    <circle cx="92" cy="18" r="5"/>
+    <path d="M50 0 L56 20 L50 26 L44 20 Z"/>
+    <path d="M6 24 L28 18 L40 40 L50 28 L60 40 L72 18 L94 24 L86 52 L14 52 Z"/>
+    <rect x="12" y="56" width="76" height="8"/>
+  </svg>
+  <div class="logo-grande">VOGUE</div>
+  <div class="lema">Estilo · Elegância · Atitude</div>
+  <p class="bv-texto">Bem-vindo à Vogue</p>
+  <audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+  <button class="btn" type="button" id="btn-iniciar">Iniciar</button>
+</div>
+<button id="btn-som" type="button" aria-label="Ligar ou desligar a música">♪</button>
+
+<script>
+  var tela = document.getElementById('boas-vindas');
+  var musica = document.getElementById('musica');
+  var btnSom = document.getElementById('btn-som');
+  var btnIniciar = document.getElementById('btn-iniciar');
+
+  function entrar() {
+    // 1) Esconde a tela de boas-vindas (acontece sempre, mesmo se a musica falhar)
+    tela.classList.add('saindo');
+    // Garantia para iPhone/Safari: some de vez, sem depender do efeito
+    setTimeout(function () { tela.classList.add('fora'); }, 1200);
+
+    // 2) Tenta tocar a musica (se o arquivo nao existir, o site segue normal)
+    try {
+      musica.volume = 0.6;
+      var p = musica.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          btnSom.style.display = 'flex';
+          btnSom.textContent = '♪';
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  btnIniciar.addEventListener('click', entrar);
+  btnIniciar.addEventListener('touchend', function (e) {
+    e.preventDefault();
+    entrar();
+  });
+
+  btnSom.addEventListener('click', function () {
+    if (musica.paused) {
+      musica.play();
+      btnSom.textContent = '♪';
+      btnSom.style.opacity = '1';
+    } else {
+      musica.pause();
+      btnSom.textContent = '×';
+      btnSom.style.opacity = '.6';
+    }
+  });
+</script>
+
+<!-- MENU -->
+<header>
+  <nav>
+    <a href="#colecoes">Coleções</a>
+    <a href="#destaques">Novidades</a>
+  </nav>
+  <a href="#topo" class="logo-menu">VOGUE</a>
+  <nav class="dir">
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+    <a href="#">Sacola</a>
+  </nav>
+</header>
+
+<!-- ABERTURA -->
+<div class="hero" id="topo">
+
+  <!-- LOGO: troque este bloco pela sua imagem.
+       Para usar o arquivo da logo, apague o bloco da coroa e do nome
+       e coloque esta linha no lugar:
+       <img src="logo.png" alt="Vogue" style="max-width:520px;width:80%">
+  -->
+  <svg class="coroa" viewBox="0 0 100 70" aria-hidden="true">
+    <circle cx="8" cy="18" r="5"/>
+    <circle cx="30" cy="10" r="5"/>
+    <circle cx="70" cy="10" r="5"/>
+    <circle cx="92" cy="18" r="5"/>
+    <path d="M50 0 L56 20 L50 26 L44 20 Z"/>
+    <path d="M6 24 L28 18 L40 40 L50 28 L60 40 L72 18 L94 24 L86 52 L14 52 Z"/>
+    <rect x="12" y="56" width="76" height="8"/>
+  </svg>
+  <div class="logo-grande">VOGUE</div>
+  <div class="lema">Estilo · Elegância · Atitude</div>
+
+  <h1>Esporte fino. Atitude de sobra.</h1>
+  <p class="sub">Peças casuais com acabamento de grife, feitas para quem se move com elegância.</p>
+  <a href="#colecoes" class="btn">Ver coleção</a>
+</div>
+
+<!-- CATEGORIAS -->
+<section id="colecoes">
+  <h2 class="titulo-secao"><small>Coleções</small>Coleção masculina</h2>
+  <div class="categorias">
+    <a href="#" class="cat">
+      <div class="foto-aqui">Foto masculino</div>
+      <span class="nome">MASCULINO</span>
+    </a>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="sobre">
+  <p>A Vogue nasceu da vontade de vestir o esporte com sofisticação. Cada peça é pensada para o dia a dia de quem não abre mão de estilo, conforto e presença.</p>
+</section>
+
+<!-- DESTAQUES -->
+<section id="destaques">
+  <h2 class="titulo-secao"><small>Em destaque</small>Primeira coleção</h2>
+  <div class="grade">
+    <div class="item"><div class="img">Foto da peça</div><p>Nome da peça</p><small>R$ 000,00</small></div>
+    <div class="item"><div class="img">Foto da peça</div><p>Nome da peça</p><small>R$ 000,00</small></div>
+    <div class="item"><div class="img">Foto da peça</div><p>Nome da peça</p><small>R$ 000,00</small></div>
+    <div class="item"><div class="img">Foto da peça</div><p>Nome da peça</p><small>R$ 000,00</small></div>
+  </div>
+  <p class="aviso">Nossa primeira coleção está chegando.</p>
+</section>
+
+<!-- PILARES -->
+<section>
+  <div class="pilares">
+    <div><h3>Estilo</h3><p>Design atual, corte preciso.</p></div>
+    <div><h3>Elegância</h3><p>Tecidos e acabamento de qualidade.</p></div>
+    <div><h3>Atitude</h3><p>Peças feitas para o movimento e para o dia a dia.</p></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="news" id="contato">
+  <h2 class="titulo-secao"><small>Novidades</small>Faça parte da Vogue</h2>
+  <form onsubmit="event.preventDefault(); alert('Obrigado! Em breve você recebe nossas novidades.');">
+    <input type="email" placeholder="Seu e-mail" required>
+    <button class="btn" type="submit">Quero receber novidades</button>
+  </form>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+  <div class="rodape-grade">
+    <div>
+      <div class="logo-menu">VOGUE</div>
+      <p style="color:#9a968c;margin-top:10px;font-size:13px;letter-spacing:.3em;text-transform:uppercase">Estilo · Elegância · Atitude</p>
+    </div>
+    <div>
+      <h4>Atendimento</h4>
+      <a href="#">Trocas e devoluções</a>
+      <a href="#">Envio</a>
+      <a href="#">Perguntas frequentes</a>
+    </div>
+    <div>
+      <h4>Redes</h4>
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">E-mail</a>
+    </div>
+  </div>
+  <p class="copy">© Vogue. Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>
